@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Env / secrets
+.env
+
+# Database
+data/
+*.sqlite
+*.db
+
+# Logs
+logs/
+*.log
+
+# macOS
+.DS_Store

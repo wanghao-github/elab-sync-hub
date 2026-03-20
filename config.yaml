@@ -1,0 +1,31 @@
+database:
+  path: "./data/synchub.sqlite"
+
+logging:
+  path: "./logs/sync.log"
+  level: "INFO"
+
+sync:
+  test_tag: "sync-test"
+  source_node: "darmstadt"
+  target_nodes:
+    - "aachen"
+
+nodes:
+  darmstadt:
+    url: "https://eln01-t.ca.hrz.tu-darmstadt.de/api/v2"
+    api_key_env: "ELAB_API_KEY_DARMSTADT"
+    verify_ssl: false
+    item_category_id: 1
+
+  aachen:
+    url: "https://your-aachen-server/api/v2"
+    api_key_env: "ELAB_API_KEY_AACHEN"
+    verify_ssl: false
+    item_category_id: 1
+
+  stuttgart:
+    url: "https://your-stuttgart-server/api/v2"
+    api_key_env: "ELAB_API_KEY_STUTTGART"
+    verify_ssl: false
+    item_category_id: 1

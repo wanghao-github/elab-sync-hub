@@ -6,26 +6,62 @@ logging:
   level: "INFO"
 
 sync:
-  test_tag: "sync-test"
-  source_node: "darmstadt"
-  target_nodes:
-    - "aachen"
+  default_page_size: 10
+
+experiment_status_id_map:
+  demo:
+    Need to be redone: 1
+    Done: 2
+    In progress: 3
+
+  darmstadt:
+    Need to be redone: 70
+    Done: 71
+    In progress: 72
+    Running: 68
+item_status_id_map:
+  demo:
+    Available: 1
+    Broken: 2
+
+  darmstadt:
+    Available: 10
+    Broken: 11
+
+item_category_id_map:
+  demo:
+    Chemicals: 1
+    Project: 2
+    Instrument: 3
+
+  darmstadt:
+    Chemicals: 60
+    Project: 154
+    Instrument: 156
 
 nodes:
   darmstadt:
     url: "https://eln01-t.ca.hrz.tu-darmstadt.de/api/v2"
     api_key_env: "ELAB_API_KEY_DARMSTADT"
     verify_ssl: false
-    item_category_id: 1
+    can_write: true
+    item_category_map:
+      Chemicals: 60
+      Project: 154
+      Instrument: 156
 
-  aachen:
-    url: "https://your-aachen-server/api/v2"
-    api_key_env: "ELAB_API_KEY_AACHEN"
+  demo:
+    url: "https://wanghao93.xyz/api/v2"
+    api_key_env: "ELAB_API_KEY_DEMO"
     verify_ssl: false
-    item_category_id: 1
-
+    can_write: true
+    item_category_map:
+      Chemicals: 1
+      Project: 2
+      Instrument: 3
+  
   stuttgart:
-    url: "https://your-stuttgart-server/api/v2"
+    url: "https://xxx/api/v2"
     api_key_env: "ELAB_API_KEY_STUTTGART"
     verify_ssl: false
     item_category_id: 1

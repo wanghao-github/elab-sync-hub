@@ -1,0 +1,69 @@
+database:
+  path: data/synchub.sqlite
+
+sync:
+  owner_fullname: ""
+  progress_every: 20
+  dry_run: false
+
+pipeline:
+  enable_stage4: true
+  enable_stage5: true
+  enable_stage6: true
+
+tie_policy:
+  links: union
+  uploads_body: node-a
+
+experiment_status_id_map:
+  demo:
+    Need to be redone: 1
+    Done: 2
+    In progress: 3
+
+  darmstadt:
+    Need to be redone: 70
+    Done: 71
+    In progress: 72
+
+item_status_id_map:
+  demo:
+    Available: 1
+    Broken: 2
+
+  darmstadt:
+    Available: 10
+    Broken: 11
+
+item_category_id_map:
+  demo:
+    Chemicals: 1
+    Project: 2
+    Instrument: 3
+
+  darmstadt:
+    Chemicals: 60
+    Project: 154
+    Instrument: 156
+
+nodes:
+  darmstadt:
+    url: https://eln01-t.ca.hrz.tu-darmstadt.de/api/v2
+    api_key_env: ELAB_API_KEY_DARMSTADT
+    verify_ssl: false
+    can_write: true
+    enabled: true
+
+  demo:
+    url: https://wanghao93.xyz/api/v2
+    api_key_env: ELAB_API_KEY_DEMO
+    verify_ssl: false
+    can_write: true
+    enabled: true
+
+  aachen:
+    url: https://example-aachen/api/v2
+    api_key_env: ELAB_API_KEY_AACHEN
+    verify_ssl: true
+    can_write: true
+    enabled: false
